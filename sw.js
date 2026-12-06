@@ -1,4 +1,4 @@
-const V = 'aetherbox-v1';
+const V = 'aetherbox-v2';
 const CORE = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 const CDN = ['cdnjs.cloudflare.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 
