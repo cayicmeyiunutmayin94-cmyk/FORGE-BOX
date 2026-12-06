@@ -3,16 +3,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AetherBox</title>
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#1A1B3A">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--c1:#0a0a0c;--c2:#111115;--b:#1e1e24;--ba:#3f3f46;--t2:#a1a1aa;--t3:#52525b;--r:14px}
+:root{--c1:rgba(255,255,255,.08);--c2:rgba(255,255,255,.13);--b:rgba(255,255,255,.18);--ba:rgba(255,255,255,.4);--t2:#d3d0ff;--t3:#9a96dc;--r:18px}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
-html,body{height:100%;background:#000;color:#fff;font-family:Inter,system-ui,sans-serif;overflow:hidden}
+html,body{height:100%;background:#1A1B3A linear-gradient(135deg,#1A1B3A,#2A245E) fixed;color:#fff;font-family:Inter,system-ui,sans-serif;overflow:hidden}
 .scr{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px 24px 44px}
 .scr.on{display:flex}
 .btn{background:var(--c2);border:1px solid var(--b);color:#fff;border-radius:10px;padding:18px 26px;font:600 16px Inter,sans-serif;display:flex;gap:12px;align-items:center;cursor:pointer}
@@ -51,7 +51,7 @@ canvas.ekg{display:block}
 .chips{position:absolute;top:16px;left:0;right:0;display:flex;gap:10px;justify-content:center}
 .chips div{padding:8px 14px;border:1px solid var(--ba);border-radius:10px;background:var(--c1);font-weight:600;font-size:14px;display:flex;gap:8px;align-items:center}
 .chips i{width:10px;height:10px;border-radius:50%}
-#ov{position:absolute;inset:0;display:none;flex-direction:column;gap:14px;align-items:center;justify-content:center;background:rgba(0,0,0,.85);text-align:center;z-index:5;font-size:18px}
+#ov{position:absolute;inset:0;display:none;flex-direction:column;gap:14px;align-items:center;justify-content:center;background:rgba(26,27,58,.92);text-align:center;z-index:5;font-size:18px}
 #ov.on{display:flex}#ov h1{font:800 clamp(40px,7vw,96px) Inter;letter-spacing:-.03em}
 .rk{display:flex;gap:30px;font:600 22px Inter;justify-content:space-between;min-width:320px;border-bottom:1px solid var(--b);padding:8px 0}
 .qw{width:min(1200px,92%);display:flex;flex-direction:column;gap:20px}
@@ -68,10 +68,30 @@ canvas.ekg{display:block}
 .pb.tall{min-height:min(62vh,230px);min-width:78px}.pb.xl{min-width:130px;min-height:130px}
 .dp{display:grid;grid-template-columns:repeat(3,72px);grid-template-rows:repeat(3,72px);gap:6px}.dp .pb{min-width:0;min-height:0}
 .joy{width:min(44vh,56vw,210px);height:min(44vh,56vw,210px);border-radius:50%;border:1px solid var(--ba);background:var(--c1);position:relative;touch-action:none}
-.joy i{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:#fff;pointer-events:none}
+.joy i{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:#FFD000;pointer-events:none}
 .qg{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:50px 16px 16px}.qg .pb{font-size:48px}
 .top{position:absolute;top:8px;left:14px;right:14px;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--t2);z-index:3}
 .top canvas{flex:1;height:26px}.top .pb{min-width:0;min-height:0;padding:6px 14px;font-size:13px;border-radius:10px}
+/* Nintendo teması */
+.btn,.card,.pb{transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .25s,border-color .2s,background .2s}
+.btn:hover{transform:scale(1.06)}.btn:active,.pb:active{transform:scale(.92)}
+.card.sel{transform:scale(1.04);border-color:#FFD000;box-shadow:0 0 0 3px #FFD000,0 14px 34px rgba(255,208,0,.35)}
+.btn.sel{background:#FFD000;color:#1A1B3A;border-color:#FFD000;transform:scale(1.08);box-shadow:0 0 24px rgba(255,208,0,.6)}
+#bTv{background:#E60012;border-color:#ff6a78}#bPh{background:#00C3E3;color:#1A1B3A;border-color:#7cecff}#bSo{background:#00D66C;color:#1A1B3A;border-color:#7dffbd}
+.gc{border-top:6px solid var(--ac,#fff)}.slot.on{border-color:#00C3E3}
+.pb.dn{background:#FFD000;color:#1A1B3A;border-color:#FFD000;transform:scale(.92)}
+#back{position:fixed;top:12px;left:12px;z-index:60;display:none;padding:10px 18px;font-size:14px;background:#E60012;border-color:#ff6a78}
+.pod{padding:28px 44px;text-align:center;animation:pin .6s cubic-bezier(.34,1.56,.64,1)}@keyframes pin{from{transform:scale(.4);opacity:0}}
+.cf{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:9}.cf i{position:absolute;top:-20px;width:10px;height:16px;animation:cfl linear forwards}
+@keyframes cfl{to{top:110%;transform:translateX(50px) rotate(720deg)}}
+.op.c0{background:#E60012;color:#fff}.op.c1{background:#00C3E3;color:#1A1B3A}.op.c2{background:#FFD000;color:#1A1B3A}.op.c3{background:#00D66C;color:#1A1B3A}
+.op .lt{color:rgba(0,0,0,.45)}.op.c0 .lt{color:rgba(255,255,255,.7)}.op.ok{transform:scale(1.05);box-shadow:0 0 0 4px #fff,0 0 40px rgba(255,255,255,.5)}.op.no{opacity:.25}
+.tb i{transition:width .2s linear;background:#FFD000}.pop{animation:pin .6s cubic-bezier(.34,1.56,.64,1);color:#00D66C;font-size:20px}
+body.solo .scr:not(#pad){bottom:42vh}
+body.solo #pad{top:auto;height:42vh;flex-direction:row;background:#1A1B3A;border-top:2px solid #FFD000}
+body.solo .zl,body.solo .zr{padding:44px 8px 8px}body.solo .joy{width:min(30vh,40vw);height:min(30vh,40vw)}
+body.solo .pb{min-width:54px;min-height:54px}body.solo .pb.tall{min-height:22vh;min-width:56px}body.solo .pb.xl{min-width:min(22vw,100px);min-height:min(22vw,100px)}
+body.solo .dp{grid-template-columns:repeat(3,52px);grid-template-rows:repeat(3,52px)}
 /* Dikey mod */
 @media (orientation:portrait){
  #pad{flex-direction:column-reverse}
@@ -86,12 +106,12 @@ canvas.ekg{display:block}
  .opts{grid-template-columns:1fr}.sb{grid-template-columns:1fr 1fr}
 }
 /* Açılış animasyonu */
-#intro{position:fixed;inset:0;background:#000;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;transition:opacity .7s,visibility .7s}
+#intro{position:fixed;inset:0;background:linear-gradient(135deg,#1A1B3A,#2A245E);z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;transition:opacity .7s,visibility .7s}
 #intro.out{opacity:0;visibility:hidden}
 #intro svg{width:min(560px,86vw);height:auto;overflow:visible}
-#intro .d{fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:dr 1.3s cubic-bezier(.6,0,.2,1) .15s forwards}
+#intro .d{fill:none;stroke:#FFD000;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:dr 1.3s cubic-bezier(.6,0,.2,1) .15s forwards}
 #intro .d.e{stroke-width:3;animation-duration:1.7s;animation-delay:.5s}
-#intro .d.c{stroke-width:2;stroke:#a1a1aa}
+#intro .d.c{stroke-width:2;stroke:#00C3E3}
 #intro h1{font:800 clamp(40px,10vw,96px)/1 Inter,sans-serif;letter-spacing:-.045em;animation:tt 1.1s cubic-bezier(.2,.7,.2,1) 1.2s both}
 #intro p{font-size:12px;color:var(--t3);animation:fi .8s ease 2s both}
 @keyframes dr{to{stroke-dashoffset:0}}
@@ -105,7 +125,7 @@ canvas.ekg{display:block}
   <polyline class="d e" pathLength="1" points="0,80 190,80 220,52 246,108 282,24 318,132 346,80 600,80"/>
  </svg>
  <h1>AetherBox</h1>
- <p>v1.0 • Powered by AetherCore</p>
+ <p>v1.1 • Powered by AetherCore</p>
 </div>
 
 <section id="home" class="scr">
@@ -114,6 +134,7 @@ canvas.ekg{display:block}
  <div class="row">
   <button class="btn" id="bTv"></button>
   <button class="btn" id="bPh"></button>
+  <button class="btn" id="bSo"></button>
  </div>
  <canvas class="ekg" style="width:min(520px,80vw);height:56px;margin-top:44px"></canvas>
 </section>
@@ -148,7 +169,8 @@ canvas.ekg{display:block}
  <div class="top"><b id="pn"></b><canvas class="ekg" data-c="#fff"></canvas><button class="pb" id="rotB" aria-label="Ekranı döndür"><svg class="i" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></button><button class="pb" data-k="b">Geri</button></div>
  <div id="padc" style="display:contents"></div>
 </section>
-<div id="sig">v1.0 • Powered by AetherCore</div>
+<button class="btn" id="back">Geri Dön</button>
+<div id="sig">v1.1 • Powered by AetherCore</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -164,12 +186,13 @@ tank:'<rect x="3" y="12" width="14" height="6" rx="2"/><path d="M6 12V8h7v4M13 1
 quiz:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17v.1"/>',
 ar:'<path d="M12 19V5M5 12l7-7 7 7"/>',ck:'<path d="M5 12l5 5 9-10"/>'};
 const ic=(n,r=0)=>`<svg class="i" viewBox="0 0 24 24" style="transform:rotate(${r}deg)">${IC[n]}</svg>`;
-const PC=['#ffffff','#7dd3fc','#fda4af','#fde68a'];
+const PC=['#E60012','#00C3E3','#00D66C','#FFD000'];
 const vib=n=>navigator.vibrate&&navigator.vibrate(n);
 const clean=s=>String(s||'').replace(/[<>&"'`]/g,'').slice(0,12);
-function show(id){$$('.scr').forEach(s=>s.classList.toggle('on',s.id==id));$('#sig').style.display=id=='pad'?'none':'block'}
+function show(id){$$('.scr').forEach(s=>s.classList.toggle('on',s.id==id||(solo&&id!='home'&&id!='join'&&s.id=='pad')));$('#sig').style.display=(id=='pad'||solo)?'none':'block';$('#back').style.display=(id=='home'||id=='pad')?'none':'flex'}
 $('#bTv').innerHTML=ic('tv')+'TV / Ana Ekran Olarak Başlat';
 $('#bPh').innerHTML=ic('ph')+'Telefon Kontrolcüsü Olarak Bağlan';
+$('#bSo').innerHTML=ic('ph')+'Tek Cihazda Test Et / Solo Oyna';
 
 /* EKG nabız çizgisi */
 const EK=[[0,0],[.3,0],[.34,.15],[.38,0],[.42,-.2],[.46,1],[.5,-.4],[.54,0],[.62,0],[.7,.2],[.78,0],[1,0]];
@@ -181,20 +204,29 @@ function drawEkg(t){$$('canvas.ekg').forEach(c=>{if(!c.offsetParent)return;const
 /* ===== Oyun yöneticisi (TV) ===== */
 let peer,room='',players=[null,null,null,null],cur=null,sel=0,over=false;
 const name=i=>players[i]?players[i].name:'Oyuncu '+(i+1);
-const bcast=m=>players.forEach(p=>p&&p.c.open&&p.c.send({t:'ctrl',m,n:p.i,name:p.name}));
-function fin(html){over=true;$('#ov').innerHTML=html+'<div class="hint">Oyuncu 1: Seç veya Geri ile lobiye dön</div>';$('#ov').classList.add('on')}
+const bcast=m=>{if(solo)setCtrl(m,0,'Oyuncu 1');else players.forEach(p=>p&&p.c.open&&p.c.send({t:'ctrl',m,n:p.i,name:p.name}))};
+let lastAct=[],solo=false,es=0;
+function confetti(){const c=document.createElement('div');c.className='cf';const C=['#E60012','#00C3E3','#FFD000','#00D66C','#ff6b81'];for(let i=0;i<70;i++){const e=document.createElement('i');e.style.cssText=`left:${Math.random()*100}%;background:${C[i%5]};animation-delay:${Math.random()*.6}s;animation-duration:${1.8+Math.random()*1.5}s;transform:rotate(${Math.random()*360}deg)`;c.appendChild(e)}$('#game').appendChild(c);setTimeout(()=>c.remove(),4200)}
+function fin(html){over=true;es=0;$('#ov').innerHTML=`<div class="pod card">${html}<div class="row" style="margin-top:20px"><div class="btn pbt sel" onclick="es=0;endGo()">Tekrar Oyna</div><div class="btn pbt" onclick="es=1;endGo()">Ana Lobiye Dön</div></div></div>`;$('#ov').classList.add('on');confetti();bcast('lobby')}
+function endSel(){$$('#ov .pbt').forEach((e,i)=>e.classList.toggle('sel',i==es))}
+function endKey(k){if(k=='l'||k=='r'||k=='u'||k=='d'){es^=1;endSel()}else if(k=='a')endGo();else if(k=='b')exitGame()}
+function endGo(){if(es==0)replay();else exitGame()}
+function replay(){const m=cur;m.stop();$('#stage').innerHTML='';$('#hud').innerHTML='';ovTxt('');over=false;bcast(m.ctrl);if(m.again)m.again();else m.init(lastAct)}
+function goHome(){peer&&peer.destroy();peer=null;players.forEach(p=>p&&p.c.close&&p.c.close());players=[null,null,null,null];solo=false;document.body.classList.remove('solo');show('home')}
+function goBack(){if(cur)exitGame();else if($('#join').classList.contains('on'))show('home');else goHome()}
+function startSolo(){try{DeviceOrientationEvent.requestPermission&&DeviceOrientationEvent.requestPermission()}catch(e){}solo=true;document.body.classList.add('solo');players=[{c:{open:false},i:0,name:'Oyuncu 1',inp:{}},null,null,null];$('#code').textContent='SOLO';$('#qr').innerHTML='';buildLobby();setCtrl('lobby',0,'Oyuncu 1')}
 function ovTxt(s){$('#ov').innerHTML=s?`<h1>${s}</h1>`:'';$('#ov').classList.toggle('on',!!s)}
 function startGame(i){const act=players.map((p,k)=>p?k:-1).filter(k=>k>=0);if(!act.length)return;
- cur=GAMES[i].m;over=false;bcast(cur.ctrl);show('game');ovTxt('');$('#hud').innerHTML='';cur.init(act)}
+ cur=GAMES[i].m;lastAct=act;over=false;bcast(cur.ctrl);show('game');ovTxt('');$('#hud').innerHTML='';cur.init(act)}
 function exitGame(){if(!cur)return;cur.stop();cur=null;over=false;$('#stage').innerHTML='';$('#hud').innerHTML='';ovTxt('');bcast('lobby');show('tv')}
-function lobbyKey(k){if(k=='l'||k=='r')sel^=1;else if(k=='u'||k=='d')sel^=2;else if(k=='a')return startGame(sel);
+function lobbyKey(k){if(k=='l'||k=='r')sel^=1;else if(k=='u'||k=='d')sel^=2;else if(k=='b')return goHome();else if(k=='a')return startGame(sel);
  $$('.gc').forEach((e,i)=>e.classList.toggle('sel',i==sel))}
 function onData(p,d){
  if(d.t=='s')p.inp=d.s||{};
  else if(d.t=='name'){p.name=clean(d.v)||p.name;renderSlots()}
  else if(d.t=='k'){
   if(!cur){if(p.i==0)lobbyKey(d.k)}
-  else if(p.i==0&&(d.k=='b'||(over&&d.k=='a')))exitGame();
+  else if(p.i==0&&over)endKey(d.k);else if(p.i==0&&d.k=='b')exitGame();
   else if(cur.key)cur.key(p.i,d.k)}}
 function renderSlots(){$('#slots').innerHTML=players.map((p,i)=>`<div class="card slot ${p?'on':''}"><div><b>${p?p.name:'Boş'}</b><span class="hint">${i+1}</span></div><canvas class="ekg" data-c="${p?'#fff':'#52525b'}"></canvas><span class="hint">${p?(i?'Bağlandı':'Host, yön tuşları aktif'):'Bekleniyor'}</span></div>`).join('')}
 function onConn(c){
@@ -211,20 +243,22 @@ function openPeer(){
   new QRCode($('#qr'),{text:location.href.split('#')[0].split('?')[0]+'?room='+room,width:200,height:200})});
  peer.on('error',e=>{if(e.type=='unavailable-id')openPeer();else $('#lh').textContent='Bağlantı hatası: '+e.type});
  peer.on('connection',onConn)}
-function startTV(){show('tv');
- $('#games').innerHTML=GAMES.map((g,i)=>`<div class="card gc ${i==sel?'sel':''}" data-i="${i}">${ic(g.i)}<h3>${g.n}</h3><p class="hint">${g.d}</p></div>`).join('');
+function startTV(){buildLobby();openPeer()}
+function buildLobby(){show('tv');
+ $('#games').innerHTML=GAMES.map((g,i)=>`<div class="card gc ${i==sel?'sel':''}" data-i="${i}" style="--ac:${g.c}">${ic(g.i)}<h3>${g.n}</h3><p class="hint">${g.d}</p></div>`).join('');
  $$('.gc').forEach(e=>e.onclick=()=>{sel=+e.dataset.i;startGame(sel)});
- renderSlots();openPeer()}
-addEventListener('keydown',e=>{if(!peer)return;const m={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d',Enter:'a',Escape:'b'}[e.key];if(!m)return;
- if(!cur)lobbyKey(m);else if(m=='b'||(over&&m=='a'))exitGame()});
+ renderSlots()}
+addEventListener('keydown',e=>{if(!peer&&!solo)return;const m={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d',Enter:'a',Escape:'b'}[e.key];if(!m)return;
+ if(!cur)lobbyKey(m);else if(over)endKey(m);else if(m=='b')exitGame()});
 
 /* ===== 3D yardımcıları ===== */
-function mk3(){const r=new THREE.WebGLRenderer({antialias:false});r.setPixelRatio(1);r.setClearColor(0);
- const f=()=>r.setSize(innerWidth,innerHeight);f();addEventListener('resize',f);$('#stage').appendChild(r.domElement);
+const SW=()=>$('#stage').clientWidth||innerWidth,SH=()=>$('#stage').clientHeight||innerHeight;
+function mk3(){const r=new THREE.WebGLRenderer({antialias:false});r.setPixelRatio(1);r.setClearColor(0x2A245E);
+ const f=()=>r.setSize(SW(),SH(),false);f();addEventListener('resize',f);$('#stage').appendChild(r.domElement);
  r.stop=()=>{removeEventListener('resize',f);r.dispose();r.domElement.remove()};return r}
 const vp=(i,n,W,H)=>n==1?[0,0,W,H]:n==2?(H>W?[0,(1-i)*H/2,W,H/2]:[i*W/2,0,W/2,H]):[(i%2)*W/2,(1-(i>>1))*H/2,W/2,H/2];
-const vpc=(i,n)=>n==1?[0,0,100,100]:n==2?(innerHeight>innerWidth?[0,i*50,100,50]:[i*50,0,50,100]):[(i%2)*50,(i>>1)*50,50,50];
-function rend(r,sc,cams,n){const W=innerWidth,H=innerHeight;r.setScissorTest(true);
+const vpc=(i,n)=>n==1?[0,0,100,100]:n==2?(SH()>SW()?[0,i*50,100,50]:[i*50,0,50,100]):[(i%2)*50,(i>>1)*50,50,50];
+function rend(r,sc,cams,n){const W=SW(),H=SH();r.setScissorTest(true);
  cams.forEach((c,i)=>{const[x,y,w,h]=vp(i,n,W,H);r.setViewport(x,y,w,h);r.setScissor(x,y,w,h);c.aspect=w/h;c.updateProjectionMatrix();r.render(sc,c)})}
 const line=(pts,col)=>new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:col}));
 
@@ -232,7 +266,7 @@ const line=(pts,col)=>new THREE.LineLoop(new THREE.BufferGeometry().setFromPoint
 const RC=['#FF2A54','#00D2FF','#00FF87','#FFD000'];
 const TR=[
 {n:'Gün Batımı Sahili',A:90,B:60,sky:['#2b1055','#ff5f6d','#ffc371'],sun:'#fff1a8',gr:['#2e9e4f','#38b559'],as:['#2b2d3a','#30323f'],mt:'#7b3fa0',k:'c',tc:'#1f8a3b'},
-{n:'Gece Neon Şehri',A:100,B:50,sky:['#05010f','#3a0ca3','#f72585'],sun:'#ff4fd8',gr:['#120a2a','#160c33'],as:['#1b1b2b','#202033'],mt:'#240046',k:'b',tc:'#00e5ff'},
+{n:'Gece Neon Şehri',A:100,B:50,sky:['#3a0ca3','#7209b7','#f72585'],sun:'#ff4fd8',gr:['#2a1b6b','#331f7d'],as:['#1b1b2b','#202033'],mt:'#4361ee',k:'b',tc:'#00e5ff'},
 {n:'Çöl Kanyonu',A:80,B:64,sky:['#1e6fd9','#8ec5ff','#ffe2a8'],sun:'#fff7d6',gr:['#d9a65a','#e0b06a'],as:['#4a4038','#51463d'],mt:'#b5532f',k:'r',tc:'#c2693a'}];
 const Race=(()=>{
 const RI=.8,RO=1.2,CL=1.45,LS=[1,3,5],NP=150;
@@ -279,7 +313,7 @@ function mkCar(col){const g=new THREE.Group(),M=(c,w,h,d,x,y,z)=>{const m=new TH
  [[-1.1,1.4],[1.1,1.4],[-1.1,-1.4],[1.1,-1.4]].forEach(p=>{const w=new THREE.Mesh(wg,wm);w.position.set(p[0],.5,p[1]);g.add(w);ws.push(w)});
  return{g,bl,ws}}
 function begin(){
- T=TR[o.t];A=T.A;B=T.B;LAPS=LS[o.l];done=go=false;ph='race';$('#stage').innerHTML='';
+ T=TR[o.t];A=T.A;B=T.B;LAPS=LS[o.l];done=go=false;ph='race';bcast('race');$('#stage').innerHTML='';
  R=mk3();sc=new THREE.Scene();world();
  pp=new Float32Array(NP*3).fill(-999);pc=new Float32Array(NP*3);pv=new Float32Array(NP*3);pl=new Float32Array(NP);pn=0;pg=new THREE.BufferGeometry();
  pg.setAttribute('position',new THREE.BufferAttribute(pp,3));pg.setAttribute('color',new THREE.BufferAttribute(pc,3));
@@ -293,7 +327,8 @@ function begin(){
    e:{s:q[0],r:q[1],l:hh[2],n:d.querySelector('.nb i'),m:d.querySelector('canvas').getContext('2d')}}});
  t0=performance.now()/1000+3.5}
 return{ctrl:'race',
-init(a){act=a;n=a.length;act0=a[0];o={t:0,l:1,c:0};row=0;ph='menu';menu()},
+init(a){act=a;n=a.length;act0=a[0];o={t:0,l:1,c:0};row=0;ph='menu';bcast('lobby');menu()},
+again(){begin()},
 key(i,k){if(ph!='menu'||i!=act0)return;
  if(k=='u')row=(row+2)%3;else if(k=='d')row=(row+1)%3;
  else if(k=='l'||k=='r'){const d=k=='r'?1:-1,m=[3,3,4][row],K=['t','l','c'][row];o[K]=(o[K]+d+m)%m}
@@ -333,35 +368,44 @@ update(dt){if(ph!='race')return;const Tm=performance.now()/1000,rem=t0-Tm;
 stop(){if(R)R.stop();R=null;ph=null}}})();
 
 /* ===== Oyun 2: YÖRÜNGE ÇARPIŞMASI ===== */
-const Sumo=(()=>{let R,sc,cam,plat,cs,n,t0,done;
-return{ctrl:'arena',
-init(act){n=act.length;done=false;R=mk3();sc=new THREE.Scene();
- cam=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,500);cam.position.set(0,34,26);cam.lookAt(0,0,0);
- plat=new THREE.Group();const pts=[];for(let k=0;k<64;k++){const a=k/64*6.2832;pts.push(new THREE.Vector3(Math.cos(a),.51,Math.sin(a)))}
- plat.add(new THREE.Mesh(new THREE.CylinderGeometry(1,1,1,48),new THREE.MeshBasicMaterial({color:0x0a0a0c})),line(pts,0xffffff));sc.add(plat);
- const sp=[];for(let k=0;k<300;k++){const th=Math.random()*6.28,ph=Math.acos(2*Math.random()-1),r=120+Math.random()*60;sp.push(r*Math.sin(ph)*Math.cos(th),r*Math.cos(ph)*.6,r*Math.sin(ph)*Math.sin(th))}
- const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));sc.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0x52525b,size:1})));
- cs=act.map((pi,k)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(1.2,10,8),new THREE.MeshBasicMaterial({color:PC[pi]}));
-  m.add(new THREE.Mesh(new THREE.SphereGeometry(1.21,10,8),new THREE.MeshBasicMaterial({color:0,wireframe:true})));sc.add(m);
-  const a=k/n*6.2832;return{pi,m,x:Math.cos(a)*8,z:Math.sin(a)*8,y:1.7,vx:0,vz:0,vy:0,dc:0,out:false}});
+const Sumo=(()=>{const NP=120,rnd=Math.random;let R,sc,cam,plat,cld,cs,n,t0,done,act,pg,pp,pc,pv,pl,pn;
+function emit(x,y,z){for(let j=0;j<8;j++){const i=pn++%NP,c=new THREE.Color(['#E60012','#FFD000','#00D66C','#00C3E3','#ffffff'][j%5]);pp.set([x,y,z],i*3);pv.set([(rnd()-.5)*16,rnd()*10,(rnd()-.5)*16],i*3);pc.set([c.r,c.g,c.b],i*3);pl[i]=.7}}
+function start(){n=act.length;done=false;R=mk3();sc=new THREE.Scene();
+ cam=new THREE.PerspectiveCamera(55,1,.1,600);cam.position.set(0,34,26);cam.lookAt(0,0,0);
+ sc.add(new THREE.Mesh(new THREE.SphereGeometry(300,16,12),new THREE.ShaderMaterial({side:THREE.BackSide,vertexShader:'varying float y;void main(){y=normalize(position).y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying float y;void main(){vec3 a=vec3(1.,.42,.55),b=vec3(.1,.76,.89),c=vec3(.16,.14,.37);gl_FragColor=vec4(y>0.?mix(a,b,y):mix(a,c,-y*2.),1.);}'})));
+ cld=new THREE.Group();const wm=new THREE.MeshBasicMaterial({color:0xffffff});
+ for(let k=0;k<18;k++){const g=new THREE.Group(),a=k/18*6.28,r=70+rnd()*70;for(let j=0;j<3;j++){const s=new THREE.Mesh(new THREE.SphereGeometry(6+rnd()*5,8,6),wm);s.position.set(j*8-8,rnd()*3,rnd()*4);s.scale.y=.6;g.add(s)}g.position.set(Math.cos(a)*r,-25+rnd()*60,Math.sin(a)*r);g.rotation.y=-a;cld.add(g)}sc.add(cld);
+ plat=new THREE.Group();const cy=(r,c,y)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,1,48),new THREE.MeshBasicMaterial({color:c}));m.position.y=y;return m};
+ plat.add(cy(1,0x6c4cf1,0),cy(.6,0x8d74ff,.01));
+ ['#E60012','#FFD000','#00D66C','#00C3E3'].forEach((c,i)=>{const t=new THREE.Mesh(new THREE.TorusGeometry(1-i*.08,.02,6,64),new THREE.MeshBasicMaterial({color:c}));t.rotation.x=1.5708;t.position.y=.52+i*.005;plat.add(t)});sc.add(plat);
+ cs=act.map((pi,k)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(1.2,12,10),new THREE.MeshBasicMaterial({color:PC[pi]}));
+  [-.45,.45].forEach(x=>{const e=new THREE.Mesh(new THREE.SphereGeometry(.32,8,6),wm),p=new THREE.Mesh(new THREE.SphereGeometry(.15,6,4),new THREE.MeshBasicMaterial({color:0x1A1B3A}));e.position.set(x,.35,1);p.position.set(x,.35,1.25);m.add(e,p)});
+  sc.add(m);const a=k/n*6.2832;return{pi,m,x:Math.cos(a)*8,z:Math.sin(a)*8,y:1.7,vx:0,vz:0,vy:0,dc:0,out:false}});
+ pp=new Float32Array(NP*3).fill(-999);pc=new Float32Array(NP*3);pv=new Float32Array(NP*3);pl=new Float32Array(NP);pn=0;pg=new THREE.BufferGeometry();
+ pg.setAttribute('position',new THREE.BufferAttribute(pp,3));pg.setAttribute('color',new THREE.BufferAttribute(pc,3));
+ const pt=new THREE.Points(pg,new THREE.PointsMaterial({size:1.6,vertexColors:true}));pt.frustumCulled=false;sc.add(pt);
  $('#hud').innerHTML='<div class="chips">'+act.map(i=>`<div id="ch${i}"><i style="background:${PC[i]}"></i>${name(i)}</div>`).join('')+'</div>';
- t0=performance.now()/1000},
-update(dt){const T=performance.now()/1000-t0,rad=22-Math.min(14,Math.max(0,T-5)*.25);plat.scale.set(rad,1,rad);
+ t0=performance.now()/1000}
+return{ctrl:'arena',
+init(a){act=a;start()},again(){start()},
+update(dt){if(!R)return;const T=performance.now()/1000-t0,rad=22-Math.min(14,Math.max(0,T-5)*.25);plat.scale.set(rad,1,rad);cld.rotation.y+=dt*.03;cam.aspect=SW()/SH();cam.updateProjectionMatrix();
  cs.forEach(c=>{const p=players[c.pi],i=(p&&p.inp)||{},ix=i.x||0,iz=i.y||0;
   if(!c.out){c.vx+=ix*42*dt;c.vz+=iz*42*dt;c.dc-=dt;const m=Math.hypot(ix,iz);
-   if(i.dash&&c.dc<=0&&m>.2){c.vx+=ix/m*20;c.vz+=iz/m*20;c.dc=2}
+   if(i.dash&&c.dc<=0&&m>.2){c.vx+=ix/m*20;c.vz+=iz/m*20;c.dc=2;emit(c.x,1.7,c.z)}
    const f=Math.exp(-1.1*dt);c.vx*=f;c.vz*=f;
-   if(Math.hypot(c.x+c.vx*dt,c.z+c.vz*dt)>rad){c.out=true;const e=$('#ch'+c.pi);e&&(e.style.opacity=.3)}}
+   if(Math.hypot(c.x+c.vx*dt,c.z+c.vz*dt)>rad){c.out=true;emit(c.x,1.7,c.z);const e=$('#ch'+c.pi);e&&(e.style.opacity=.3)}}
   else{c.vy-=40*dt;c.y+=c.vy*dt}
   c.x+=c.vx*dt;c.z+=c.vz*dt;c.m.position.set(c.x,c.y,c.z)});
  for(let a=0;a<cs.length;a++)for(let b=a+1;b<cs.length;b++){const A=cs[a],B=cs[b];if(A.out||B.out)continue;
   const dx=A.x-B.x,dz=A.z-B.z,d=Math.hypot(dx,dz);
   if(d<2.4&&d>0){const nx=dx/d,nz=dz/d,o=(2.4-d)/2;A.x+=nx*o;A.z+=nz*o;B.x-=nx*o;B.z-=nz*o;
-   const vn=(A.vx-B.vx)*nx+(A.vz-B.vz)*nz;if(vn<0){const j=-2.2*vn/2;A.vx+=j*nx;A.vz+=j*nz;B.vx-=j*nx;B.vz-=j*nz}}}
+   const vn=(A.vx-B.vx)*nx+(A.vz-B.vz)*nz;if(vn<0){const j=-2.2*vn/2;A.vx+=j*nx;A.vz+=j*nz;B.vx-=j*nx;B.vz-=j*nz;emit((A.x+B.x)/2,1.9,(A.z+B.z)/2)}}}
+ for(let i=0;i<NP;i++)if(pl[i]>0){pl[i]-=dt;for(let k=0;k<3;k++)pp[i*3+k]+=pv[i*3+k]*dt;pv[i*3+1]-=12*dt;if(pl[i]<=0)pp[i*3+1]=-999}
+ pg.attributes.position.needsUpdate=pg.attributes.color.needsUpdate=true;
  const al=cs.filter(c=>!c.out);
  if(!done&&(n>1?al.length<=1:!al.length)){done=true;fin(n>1?`<h1>${al[0]?name(al[0].pi):'Berabere'} kazandı</h1>`:`<h1>${Math.round(T)} saniye dayandın</h1>`)}
  R.render(sc,cam)},
-stop(){R&&R.stop()}}})();
+stop(){R&&R.stop();R=null}}})();
 
 /* ===== Oyun 3: NEON TANK ARENASI ===== */
 const Tank=(()=>{const W=1280,H=720,SP=[[100,100,.8],[W-100,H-100,3.94],[W-100,100,2.35],[100,H-100,-.78]],
@@ -386,12 +430,13 @@ update(dt){
   return true});
  fx.forEach(f=>f.t+=dt);fx=fx.filter(f=>f.t<.6);
  const al=ts.filter(t=>t.al);if(!done&&n>1&&al.length<=1){done=true;fin(`<h1>${al[0]?name(al[0].pi):'Berabere'} kazandı</h1>`)}
- x.fillStyle='#000';x.fillRect(0,0,W,H);x.lineWidth=1.5;
- WL.forEach(w=>{x.fillStyle='#111115';x.strokeStyle='#3f3f46';x.fillRect(w[0],w[1],w[2],w[3]);x.strokeRect(w[0],w[1],w[2],w[3])});
- ts.forEach(t=>{if(!t.al)return;x.save();x.translate(t.x,t.y);x.rotate(t.a);x.strokeStyle=PC[t.pi];x.fillStyle='#0a0a0c';x.lineWidth=2.5;
-  x.beginPath();x.rect(-15,-12,30,24);x.fill();x.stroke();x.beginPath();x.moveTo(0,0);x.lineTo(27,0);x.lineWidth=5;x.stroke();x.restore()});
- bl.forEach(b=>{x.fillStyle=PC[b.o];x.beginPath();x.arc(b.x,b.y,4,0,7);x.fill()});
- fx.forEach(f=>{x.strokeStyle='#fff';x.globalAlpha=1-f.t/.6;x.lineWidth=2;x.beginPath();x.arc(f.x,f.y,10+f.t*90,0,7);x.stroke();x.globalAlpha=1})},
+ const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#52e08a');g.addColorStop(1,'#1fb35f');x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.fillStyle='rgba(255,255,255,.08)';for(let i=0;i<W;i+=80)for(let j=0;j<H;j+=80)if((i+j)/80%2==0)x.fillRect(i,j,80,80);
+ const BC=['#E60012','#00C3E3','#FFD000','#ff6b81','#7a5cff'];
+ WL.forEach((w,k)=>{x.fillStyle=BC[k%5];x.fillRect(w[0],w[1],w[2],w[3]);x.fillStyle='rgba(255,255,255,.35)';x.fillRect(w[0],w[1],w[2],5);x.fillStyle='rgba(0,0,0,.25)';x.fillRect(w[0],w[1]+w[3]-6,w[2],6)});
+ ts.forEach(t=>{if(!t.al)return;x.save();x.translate(t.x,t.y);x.rotate(t.a);x.fillStyle=PC[t.pi];x.strokeStyle='#1A1B3A';x.lineWidth=3;x.beginPath();x.rect(-16,-13,32,26);x.fill();x.stroke();x.fillStyle='rgba(255,255,255,.35)';x.fillRect(-16,-13,32,6);x.beginPath();x.moveTo(0,0);x.lineTo(28,0);x.lineWidth=7;x.stroke();x.lineWidth=3.5;x.strokeStyle=PC[t.pi];x.stroke();x.beginPath();x.arc(0,0,9,0,7);x.fillStyle='#fff';x.fill();x.strokeStyle='#1A1B3A';x.lineWidth=3;x.stroke();x.restore()});
+ bl.forEach(b=>{x.shadowBlur=16;x.shadowColor=PC[b.o];x.fillStyle=PC[b.o];x.beginPath();x.arc(b.x,b.y,6,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(b.x,b.y,2.8,0,7);x.fill();x.shadowBlur=0});
+ fx.forEach(f=>{const k=f.t/.6;x.globalAlpha=1-k;['#FFD000','#E60012','#ffffff'].forEach((c,i)=>{x.fillStyle=c;x.beginPath();x.arc(f.x,f.y,(18-i*5)+k*(70-i*15),0,7);x.fill()});x.globalAlpha=1})},
 stop(){cv&&cv.remove()}}})();
 
 /* ===== Oyun 4: ZİHİN DÜELLOSU ===== */
@@ -408,12 +453,12 @@ const QS=[["Türkiye'nin başkenti neresidir?",["İstanbul","Ankara","İzmir","B
 const Quiz=(()=>{let qs,qi,ans,sc,gain,tq,tr,ph,act;const LIM=12;
 function render(){const q=qs[qi],rv=ph=='r';
  $('#stage').innerHTML=`<div class="qw"><div class="hint">Soru ${qi+1} / ${qs.length}</div><div class="tb"><i id="tb"></i></div><h2>${q[0]}</h2>
- <div class="opts">${q[1].map((o,k)=>`<div class="card op ${rv?(k==q[2]?'ok':'no'):''}"><span class="lt">${'ABCD'[k]}</span>${o}</div>`).join('')}</div>
- <div class="sb">${act.map(i=>`<div class="card"><b>${name(i)}</b><div class="big">${sc[i]}</div><div class="hint">${rv?(gain[i]?'+'+gain[i]:'Puan yok'):(ans[i]?ic('ck'):'Bekleniyor')}</div></div>`).join('')}</div></div>`}
+ <div class="opts">${q[1].map((o,k)=>`<div class="card op c${k} ${rv?(k==q[2]?'ok':'no'):''}"><span class="lt">${'ABCD'[k]}</span>${o}</div>`).join('')}</div>
+ <div class="sb">${act.map(i=>`<div class="card"><b>${name(i)}</b><div class="big">${sc[i]}</div><div class="hint">${rv?(gain[i]?`<b class="pop">+${gain[i]}</b>`:'Puan yok'):(ans[i]?ic('ck'):'Bekleniyor')}</div></div>`).join('')}</div></div>`}
 function next(){qi++;if(qi>=qs.length){ph='f';return fin('<h1>Final</h1>'+[...act].sort((a,b)=>sc[b]-sc[a]).map(i=>`<div class="rk"><span>${name(i)}</span><span>${sc[i]}</span></div>`).join(''))}
  ans={};gain={};tq=performance.now();ph='q';render()}
 function reveal(){ph='r';tr=performance.now();qs[qi][2];
- act.forEach(i=>{const a=ans[i];if(a&&a.v==qs[qi][2]){gain[i]=Math.round(500+500*(1-a.t/LIM));sc[i]+=gain[i]}});render()}
+ act.forEach(i=>{const a=ans[i];if(a&&a.v==qs[qi][2]){gain[i]=Math.round(500+500*(1-a.t/LIM));sc[i]+=gain[i]}});render();if(Object.keys(gain).length)confetti()}
 return{ctrl:'quiz',
 init(a){act=a;qs=[...QS].sort(()=>Math.random()-.5).slice(0,8);sc={};a.forEach(i=>sc[i]=0);qi=-1;next()},
 key(i,k){if(ph!='q'||ans[i]||k[0]!='A'||!act.includes(i))return;ans[i]={v:+k[1],t:(performance.now()-tq)/1000};
@@ -424,14 +469,14 @@ update(){const t=(performance.now()-tq)/1000;
 stop(){}}})();
 
 const GAMES=[
-{n:'AETHER DRIFT',d:'3D yarış. Bölünmüş ekranda 3 tur at, nitroyu akıllı kullan.',i:'race',m:Race},
-{n:'YÖRÜNGE ÇARPIŞMASI',d:'Daralan platformda rakiplerini boşluğa it.',i:'orbit',m:Sumo},
-{n:'NEON TANK ARENASI',d:'Duvardan sekan mermiler. Son ayakta kalan kazanır.',i:'tank',m:Tank},
-{n:'ZİHİN DÜELLOSU',d:'Türkçe bilgi ve refleks yarışması. En hızlı doğru cevap en çok puan alır.',i:'quiz',m:Quiz}];
+{n:'AETHER DRIFT',d:'3D yarış. Bölünmüş ekranda 3 tur at, nitroyu akıllı kullan.',i:'race',c:'#E60012',m:Race},
+{n:'YÖRÜNGE ÇARPIŞMASI',d:'Daralan platformda rakiplerini boşluğa it.',i:'orbit',c:'#00C3E3',m:Sumo},
+{n:'NEON TANK ARENASI',d:'Duvardan sekan mermiler. Son ayakta kalan kazanır.',i:'tank',c:'#00D66C',m:Tank},
+{n:'ZİHİN DÜELLOSU',d:'Türkçe bilgi ve refleks yarışması. En hızlı doğru cevap en çok puan alır.',i:'quiz',c:'#FFD000',m:Quiz}];
 
 /* ===== Telefon kontrolcüsü ===== */
 let pk,conn,S={},lastS='',mode='lobby',gy=0,gs=1,bl_=0,br_=0;
-const send=o=>conn&&conn.open&&conn.send(o);
+const send=o=>conn&&conn.open?conn.send(o):(solo&&players[0]&&onData(players[0],o));
 const err=s=>$('#err').textContent=s;
 const arrow=(k,r)=>`<button class="pb" data-k="${k}">${ic('ar',r)}</button>`;
 const LAY={
@@ -456,7 +501,7 @@ function bindPad(){const pd=$('#pad');
  pd.addEventListener('pointerup',up);pd.addEventListener('pointercancel',up);
  addEventListener('deviceorientation',e=>{if(e.beta==null)return;const a=(screen.orientation&&screen.orientation.angle)||window.orientation||0;
   const v=a==90?e.beta:(a==270||a==-90)?-e.beta:e.gamma;gy=Math.max(-1,Math.min(1,v/32))});
- setInterval(()=>{if(!conn||!conn.open)return;if(mode=='race')S.x=+((br_-bl_)||gy*gs).toFixed(2);
+ setInterval(()=>{if(!solo&&(!conn||!conn.open))return;if(mode=='race')S.x=+((br_-bl_)||gy*gs).toFixed(2);
   const j=JSON.stringify(S);if(j!==lastS){lastS=j;send({t:'s',s:S})}},33)}
 function toggleRot(){const land=innerWidth>innerHeight;
  try{screen.orientation.lock(land?'portrait-primary':'landscape-primary').catch(()=>{})}catch(e){}}
@@ -473,7 +518,7 @@ function joinGo(){const code=$('#rc').value.trim().toUpperCase();if(code.length!
  pk.on('error',e=>{clearTimeout(to);err(e.type=='peer-unavailable'?'Oda bulunamadı. Kodu kontrol et.':'Bağlantı hatası: '+e.type)})}
 
 /* ===== Açılış ===== */
-$('#bTv').onclick=startTV;$('#bPh').onclick=()=>show('join');$('#bGo').onclick=joinGo;
+$('#bTv').onclick=startTV;$('#bPh').onclick=()=>show('join');$('#bGo').onclick=joinGo;$('#bSo').onclick=startSolo;$('#back').onclick=goBack;
 bindPad();
 (function L(t){requestAnimationFrame(L);L.l=L.l||t;const dt=Math.min(.05,(t-L.l)/1000);L.l=t;drawEkg(t);cur&&cur.update(dt)})(0);
 const q0=new URLSearchParams(location.search).get('room');
