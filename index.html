@@ -283,6 +283,13 @@ body.solo .dp{grid-template-columns:repeat(3,min(50px,8.4vh))!important;grid-tem
 body.solo #pad .zl,body.solo #pad .zr{padding-top:46px}
 body.solo .side{display:none}body.solo .tvgrid{grid-template-columns:1fr!important}
 body.solo .dp{grid-template-columns:repeat(3,min(44px,6.8vh))!important;grid-template-rows:repeat(3,min(44px,6.8vh))!important}
+#ov.txt{background:transparent;pointer-events:none}#ov.txt h1{text-shadow:0 4px 24px rgba(0,0,0,.65),0 0 2px rgba(0,0,0,.8)}
+@media (max-aspect-ratio:1/1){
+#pad .top{gap:4px;left:8px;right:8px}
+#pad .top .pb,#pad .top .pb.ic{height:34px!important;min-width:30px;padding:0 7px;font-size:11px;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+#pad .top b{max-width:24vw;font-size:12px}
+#pad .zr .pb,body.solo #pad .zr .pb{width:min(22vw,17vh,104px)!important;font-size:clamp(10px,2.9vw,14px);line-height:1.05;padding:0 4px;box-sizing:border-box;word-break:keep-all}
+#pad .zr{flex-wrap:wrap;gap:8px;align-content:center;padding:46px 6px 44px!important}body.solo #pad .zr{padding:46px 6px 34px!important}}
 </style></head><body>
 <div id="intro">
  <svg viewBox="0 0 600 160" aria-hidden="true">
@@ -390,7 +397,7 @@ const name=i=>players[i]?players[i].name:'Oyuncu '+(i+1);
 const bcast=m=>{if(solo)setCtrl(m,0,'Oyuncu 1');else players.forEach(p=>p&&p.c.open&&p.c.send({t:'ctrl',m,n:p.i,name:p.name}))};
 let lastAct=[],solo=false,es=0;
 function confetti(){const c=document.createElement('div');c.className='cf';const C=['#E05A5A','#F4A261','#FBF7F4','#8FBFA8','#F27474'];for(let i=0;i<70;i++){const e=document.createElement('i');e.style.cssText=`left:${Math.random()*100}%;background:${C[i%5]};animation-delay:${Math.random()*.6}s;animation-duration:${1.8+Math.random()*1.5}s;transform:rotate(${Math.random()*360}deg)`;c.appendChild(e)}$('#game').appendChild(c);setTimeout(()=>c.remove(),4200)}
-function fin(html){over=true;es=0;AU.fx('win');$('#ov').innerHTML=`<div class="pod card">${html}<div class="row" style="margin-top:20px"><div class="btn pbt sel" onclick="es=0;endGo()">Tekrar Oyna</div><div class="btn pbt" onclick="es=1;endGo()">${ic('ej')}Kaseti Çıkar</div></div></div>`;$('#ov').classList.add('on');confetti();bcast('lobby')}
+function fin(html){over=true;es=0;AU.fx('win');$('#ov').innerHTML=`<div class="pod card">${html}<div class="row" style="margin-top:20px"><div class="btn pbt sel" onclick="es=0;endGo()">Tekrar Oyna</div><div class="btn pbt" onclick="es=1;endGo()">${ic('ej')}Kaseti Çıkar</div></div></div>`;$('#ov').classList.remove('txt');$('#ov').classList.add('on');confetti();bcast('lobby')}
 function endSel(){$$('#ov .pbt').forEach((e,i)=>e.classList.toggle('sel',i==es))}
 function endKey(k){if(k=='l'||k=='r'||k=='u'||k=='d'){es^=1;endSel()}else if(k=='a')endGo();else if(k=='b')ejectGame()}
 function endGo(){if(es==0)replay();else ejectGame()}
@@ -398,7 +405,7 @@ function replay(){const m=cur;m.stop();$('#stage').innerHTML='';$('#hud').innerH
 function goHome(){peer&&peer.destroy();peer=null;players.forEach(p=>p&&p.c.close&&p.c.close());players=[null,null,null,null];solo=false;document.body.classList.remove('solo');show('home')}
 function goBack(){if(INS||EJ)return;if(cur)ejectGame();else if($('#join').classList.contains('on'))show('home');else goHome()}
 function startSolo(){AU.role('tv');bootTV();goLandscape();try{DeviceOrientationEvent.requestPermission&&DeviceOrientationEvent.requestPermission()}catch(e){}solo=true;document.body.classList.add('solo');players=[{c:{open:false},i:0,name:'Oyuncu 1',inp:{}},null,null,null];$('#code').textContent='SOLO';$('#qr').innerHTML='';buildLobby();setCtrl('lobby',0,'Oyuncu 1')}
-function ovTxt(s){$('#ov').innerHTML=s?`<h1>${s}</h1>`:'';$('#ov').classList.toggle('on',!!s)}
+function ovTxt(s){const o=$('#ov');o.innerHTML=s?`<h1>${s}</h1>`:'';o.classList.toggle('on',!!s);o.classList.toggle('txt',!!s)}
 function startGame(i){if(INS||EJ)return;const act=players.map((p,k)=>p?k:-1).filter(k=>k>=0);if(!act.length)return;INS=true;insertAnim(i,()=>{INS=false;startGame2(i,act)})}
 function startGame2(i,act){
  cur=GAMES[i].m;lastAct=act;over=false;bcast('lobby');show('game');ovTxt('');$('#hud').innerHTML='';$('#stage').innerHTML='';slHide();openMenu(i)}
